@@ -43,10 +43,10 @@ body {
     color: #1a1a1a;
     line-height: 2;
     background-color: #fff; /* Changed to white for more contrast */
-    background-image: url("http://assets.iceable.com/img/noise-transparent.png");
+    background-image: url("https://assets.iceable.com/img/noise-transparent.png");
     background-size: 250px 250px; /* Increased size */
     animation: noise-animation 0.2s steps(4) infinite; /* Keep animation */
-    overflow-x: hidden; /* Added for horizontal scroll compatibility */
+    overflow-x: clip;
 }
 
 .container {
@@ -185,9 +185,13 @@ nav ul li a {
     background-color: #333;
     color: white;
     padding: 1rem 1.5rem;
+    border: 0;
     border-radius: 2rem;
     text-decoration: none;
     font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    appearance: none;
     transition: all 0.3s ease;
     margin-top: 1rem;
     margin-left: 0rem;
@@ -233,7 +237,7 @@ nav ul li a {
 
 .site-footer {
     background-color: #090909; /* Lighter dark for more contrast */
-    background-image: url("http://assets.iceable.com/img/noise-transparent.png");
+    background-image: url("https://assets.iceable.com/img/noise-transparent.png");
     animation: noise-animation 0.2s steps(4) infinite;
     color: #f0f0f0; /* Light grey text for contrast */
     padding: 0rem 5rem 0rem; /* Adjusted padding: Top, Left/Right, Bottom */
@@ -494,7 +498,7 @@ nav ul li a {
     border-top-left-radius: 60px;
     border-top-right-radius: 60px;
     background-color: #090909; /* Lighter dark for more contrast */
-    background-image: url("http://assets.iceable.com/img/noise-transparent.png");
+    background-image: url("https://assets.iceable.com/img/noise-transparent.png");
     background-size: 250px 250px; /* Increased size */
     animation: noise-animation 0.1s steps(1) infinite; /* Keep animation */
 }
@@ -533,7 +537,7 @@ nav ul li a {
     width: 100%; 
     box-sizing: border-box; 
     background-color: #090909; /* Lighter dark for more contrast */
-    background-image: url("http://assets.iceable.com/img/noise-transparent.png");
+    background-image: url("https://assets.iceable.com/img/noise-transparent.png");
     background-size: 250px 250px; /* Increased size */
     animation: noise-animation 0.1s steps(1) infinite; /* Keep animation */
 }
@@ -607,7 +611,7 @@ nav ul li a {
     --tw-text-opacity: 1;
     color: rgb(162 158 154 / var(--tw-text-opacity));
     background-color: #090909; /* Lighter dark for more contrast */
-    background-image: url("http://assets.iceable.com/img/noise-transparent.png");
+    background-image: url("https://assets.iceable.com/img/noise-transparent.png");
     background-size: 250px 250px; /* Increased size */
     animation: noise-animation 0.1s steps(1) infinite; /* Keep animation */
 }
@@ -635,6 +639,10 @@ nav ul li a {
     margin-bottom: 1rem; 
     text-align:justify;
     margin-left: 40rem;
+}
+
+.sticky-content-block.service-item-sticky-content {
+    padding-top: calc(var(--sticky-main-title-header-height) + (var(--sticky-service-header-height) * 2));
 }
 
 .service-item-sticky-content p {
@@ -845,7 +853,7 @@ nav ul li a {
   height: 100%; /* Relative to #works height */
   width: var(--menu-collapsed-width);
   background-color: #090909; /* Match #services */
-  background-image: url("http://assets.iceable.com/img/noise-transparent.png"); /* Match #services */
+  background-image: url("https://assets.iceable.com/img/noise-transparent.png"); /* Match #services */
   background-size: 250px 250px; /* Match #services */
   animation: noise-animation 0.1s steps(1) infinite; /* Match #services */
   z-index: 100; /* Z-index within #works */
@@ -971,7 +979,7 @@ nav ul li a {
   padding-left: var(--menu-collapsed-width);
   padding-right: var(--space-5);
   background-color: #090909; /* Match #services */
-  background-image: url("http://assets.iceable.com/img/noise-transparent.png"); /* Match #services */
+  background-image: url("https://assets.iceable.com/img/noise-transparent.png"); /* Match #services */
   animation: noise-animation 0.1s steps(1) infinite; /* Match #services */
 }
 
@@ -1850,7 +1858,7 @@ nav ul li a {
 /* NEW CSS FOR #about SECTION (Modern Blog Layout) */
 #about {
   background-color: #fff; /* Changed to white for more contrast */
-  background-image: url("http://assets.iceable.com/img/noise-transparent.png");
+  background-image: url("https://assets.iceable.com/img/noise-transparent.png");
   animation: noise-animation 0.2s steps(4) infinite; /* Keep animation */
   display: flex;
   font-family: "Inter", sans-serif; /* $subtitle-font */
@@ -1885,7 +1893,7 @@ nav ul li a {
 
 #about .blog {
   background-color: #fff; /* Changed to white for more contrast */
-  background-image: url("http://assets.iceable.com/img/noise-transparent.png");
+  background-image: url("https://assets.iceable.com/img/noise-transparent.png");
   animation: noise-animation 0.2s steps(4) infinite; /* Keep animation */
   max-width:max-content;
   display: grid;
@@ -2242,14 +2250,16 @@ nav ul li a {
   display: none;
 }
 
-#about marquee {
+#about .availability-marquee {
   font-size: 20px;
   background-color: #121418; /* $body-bg */
   color: #e9e6e4; /* $blog-bg */
-  padding: 6px 0;
-  width: calc(100% + 44px); /* Adjusted for #about context, assuming .blog-part padding is 20px */
-  margin-left: -22px; /* Half of the 44px to center if parent padding is an issue */
+  padding: 8px 12px;
+  width: 100%;
+  margin: 0;
   flex-shrink: 0;
+  text-align: center;
+  box-sizing: border-box;
 }
 
 #about marquee span:before {
@@ -2427,7 +2437,7 @@ nav ul li a {
 /* Styles for #contact section, site-footer, etc. */
 #contact{
   background-color: #090909; /* Lighter dark for more contrast */
-  background-image: url("http://assets.iceable.com/img/noise-transparent.png");
+  background-image: url("https://assets.iceable.com/img/noise-transparent.png");
   animation: noise-animation 0.1s steps(1) infinite; /* Keep animation */
   margin-top: 1rem;
   margin-bottom: 2.5rem;
@@ -2442,7 +2452,7 @@ nav ul li a {
 
 .contact-main-box {
   background-color: #ffffff; /* This is now the white box */
-  background-image: url("http://assets.iceable.com/img/noise-transparent.png");
+  background-image: url("https://assets.iceable.com/img/noise-transparent.png");
   animation: noise-animation 0.2s steps(4) infinite; /* Noise animation for the box */
   border-radius: 10px;
   max-width: 90%; /* Reverted to percentage-based max-width for fuller screen appearance */
@@ -2599,8 +2609,12 @@ nav ul li a {
     background-color: #333;
     color: white !important; /* Ensure text is white */
     padding: 0rem 0rem; /* Slightly smaller padding */
+    border: 0;
     border-radius: 2rem;
     text-decoration: none;
+    font-family: inherit;
+    cursor: pointer;
+    appearance: none;
     font-weight: 500;
     transition: all 0.3s ease;
     white-space: nowrap; /* Prevent text wrapping */
@@ -3007,7 +3021,7 @@ nav ul li a {
         position: -webkit-sticky !important; /* Ensure stickiness */
         position: sticky !important; /* Ensure stickiness */
         background-color: #090909; /* Ensure background for sticky headers */
-        background-image: url("http://assets.iceable.com/img/noise-transparent.png"); /* Ensure noise */
+        background-image: url("https://assets.iceable.com/img/noise-transparent.png"); /* Ensure noise */
         animation: noise-animation 0.1s steps(1) infinite;
     }
     
@@ -3427,11 +3441,13 @@ nav ul li a {
         gap: 1rem;
     }
 
-    #about marquee {
-        font-size: 0.9rem !important;
+    #about .availability-marquee {
+        font-size: 0.95rem !important;
         width: 100% !important;
         margin: 0 !important;
-        padding: 0.5rem 0 !important;
+        padding: 0.6rem 0.75rem !important;
+        text-align: center !important;
+        box-sizing: border-box !important;
     }
 
     #about .blog-right-title-container {
@@ -3750,7 +3766,7 @@ nav ul li a {
     margin-top: -10rem!important;
     line-height: 1 !important;
     background-color: #090909 !important;
-    background-image: url("http://assets.iceable.com/img/noise-transparent.png") !important;
+    background-image: url("https://assets.iceable.com/img/noise-transparent.png") !important;
     animation: noise-animation 0.1s steps(1) infinite !important;
   }
 
@@ -3825,7 +3841,7 @@ nav ul li a {
     margin-top: 1rem !important;
     line-height: 1.2 !important;
     background-color: #090909 !important;
-    background-image: url("http://assets.iceable.com/img/noise-transparent.png") !important;
+    background-image: url("https://assets.iceable.com/img/noise-transparent.png") !important;
     animation: noise-animation 0.1s steps(1) infinite !important;
   }
 }
@@ -3843,7 +3859,7 @@ nav ul li a {
     margin: -1rem 0 0 0 !important;
     line-height: 1.5 !important;
     background-color: #090909 !important;
-    background-image: url("http://assets.iceable.com/img/noise-transparent.png") !important;
+    background-image: url("https://assets.iceable.com/img/noise-transparent.png") !important;
     animation: noise-animation 0.1s steps(1) infinite !important;
     
   }
@@ -3855,5 +3871,428 @@ nav ul li a {
 
   .footer-local-time-button-wrapper {
     margin-bottom: 0 !important;
+  }
+}
+
+/* Playwright fixes: footer hit area, email, desktop hero grid */
+
+html {
+  overflow-x: clip;
+}
+
+#contact {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.email-contact a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.email-contact a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 1.5rem;
+}
+
+.footer-copyright {
+  margin-left: 0 !important;
+  width: max-content;
+  max-width: 100%;
+  justify-self: start;
+  position: static;
+}
+
+.footer-copyright p {
+  margin-left: 0 !important;
+  width: max-content;
+  max-width: 100%;
+}
+
+.footer-local-time {
+  justify-self: center;
+  text-align: center;
+}
+
+.footer-local-time p {
+  margin-right: 0 !important;
+}
+
+.back-to-top-button {
+  margin-left: 0 !important;
+  justify-self: end;
+}
+
+@media (min-width: 1201px) {
+  .hero .content-wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 360px) minmax(0, 1fr);
+    grid-template-areas:
+      "copy photo avail"
+      "button photo avail";
+    column-gap: 2rem;
+    align-items: start;
+  }
+
+  .hero .content-left {
+    grid-area: copy;
+    max-width: none;
+  }
+
+  .hero .content-center {
+    grid-area: photo;
+  }
+
+  .hero .content-right {
+    grid-area: avail;
+    max-width: none;
+  }
+
+  .hero .cta-button {
+    grid-area: button;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* Laptop: the desktop offsets only reset at 768px, so 1024px overflowed. */
+@media (max-width: 1200px) and (min-width: 769px) {
+  .header {
+    width: 100%;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .headerRight {
+    margin-left: 0 !important;
+    max-width: 46%;
+    text-align: right;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .hero .name {
+    font-size: clamp(3.4rem, 8vw, 6rem);
+    width: auto;
+    max-width: calc(100% - 11rem);
+  }
+
+  .hero .name::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  .hero .name .reyes .mobile-reyes-copyright {
+    display: inline !important;
+    position: static !important;
+    margin: 0 0 0 0.15em !important;
+    font-size: 0.35em;
+    font-weight: 600;
+  }
+
+  .hero .nav ul li {
+    line-height: 2.4rem;
+  }
+
+  .hero .nav ul li a {
+    font-size: clamp(1.2rem, 2vw, 1.7rem);
+  }
+
+  .hero .content-wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 280px);
+    grid-template-areas:
+      "copy photo"
+      "avail photo"
+      "button photo";
+    gap: 1rem 1.5rem;
+    align-items: start;
+  }
+
+  .hero .content-left,
+  .hero .content-right {
+    max-width: none;
+  }
+
+  .hero .content-left { grid-area: copy; }
+  .hero .content-center {
+    grid-area: photo;
+    margin-top: 0 !important;
+  }
+  .hero .content-right { grid-area: avail; }
+
+  .hero .tagline {
+    margin-top: 0;
+  }
+
+  .hero .cta-button {
+    grid-area: button;
+    width: auto;
+    max-width: 280px;
+  }
+
+  .hero .availability-date {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .hero .availability-text {
+    white-space: normal;
+  }
+
+  #services.page-section.services-section-dark-bg h2,
+  .sticky-header.main-title-sticky-header h2 {
+    font-size: clamp(2rem, 5vw, 3.2rem) !important;
+    flex-wrap: wrap !important;
+    gap: 0.75rem 1rem;
+    width: 100%;
+    margin-right: 0 !important;
+  }
+
+  .sticky-header.main-title-sticky-header h2 > span:first-of-type,
+  .cta-button-services-header,
+  .services-sticky-container > .sticky-header,
+  .sticky-header.main-title-sticky-header,
+  .services-sticky-container > .sticky-header:nth-child(1),
+  .services-sticky-container > .sticky-header:nth-child(3),
+  .services-sticky-container > .sticky-header:nth-child(5),
+  .services-sticky-container > .sticky-header:nth-child(7) {
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+  }
+
+  .cta-button-services-header {
+    margin-left: 0 !important;
+  }
+
+  .main-title-sticky-content .services-subtitle,
+  .sticky-content-block.main-title-sticky-content .services-subtitle,
+  .service-item-sticky-content p,
+  .service-subitems,
+  .sticky-header.service-item-sticky-header h3,
+  .service-number {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .projects-container,
+  .main-title-sticky-content .projects-container,
+  .sticky-content-block.main-title-sticky-content .projects-container {
+    width: 100% !important;
+    max-width: 42rem !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .project-item {
+    flex-direction: column !important;
+    align-items: flex-start;
+    gap: 0.35rem !important;
+  }
+
+  .project-name,
+  .project-director {
+    flex: none;
+    width: 100%;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: normal;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero .nav {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    order: -1;
+    width: 100%;
+    padding: 0 0 1rem;
+  }
+
+  .hero .nav ul {
+    flex-direction: row !important;
+    justify-content: flex-end;
+    gap: 1rem;
+  }
+
+  .hero .nav ul li {
+    line-height: 1.2 !important;
+  }
+
+  .hero .nav ul li a {
+    font-size: 1rem !important;
+  }
+
+  .hero .name .reyes .mobile-reyes-copyright {
+    display: inline !important;
+    margin: 0 0 0 0.15em !important;
+    font-size: 0.4em !important;
+    position: static !important;
+  }
+
+  .hero .content-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    margin-top: 0 !important;
+    gap: 1.25rem;
+  }
+
+  .hero .content-left {
+    order: 1;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  .hero .tagline {
+    width: 100% !important;
+    margin: 0 !important;
+    line-height: 1.45 !important;
+  }
+
+  .hero .content-center {
+    order: 2;
+    width: min(280px, 80%) !important;
+    max-width: 280px !important;
+    margin: 0 !important;
+  }
+
+  .hero .content-right {
+    order: 3;
+    width: 100% !important;
+    margin: 0 !important;
+    text-align: left;
+  }
+
+  .hero .cta-button {
+    order: 4;
+    width: auto !important;
+    max-width: none;
+    margin: 0 !important;
+    align-self: flex-start !important;
+  }
+
+  :root .sticky-content-block.main-title-sticky-content .projects-container,
+  :root .main-title-sticky-content .projects-container {
+    column-count: 1 !important;
+    column-width: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 1rem 0 !important;
+  }
+
+  :root .sticky-content-block.main-title-sticky-content .project-item,
+  :root .main-title-sticky-content .project-item {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.35rem !important;
+    width: 100% !important;
+    max-width: none !important;
+    break-inside: auto !important;
+    text-align: left !important;
+  }
+
+  :root .sticky-content-block.main-title-sticky-content .project-name,
+  :root .sticky-content-block.main-title-sticky-content .project-director,
+  :root .project-name,
+  :root .project-director {
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  #about .blog-header.blog-is-sticky .header-article {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    position: relative;
+  }
+
+  #about .blog-is-sticky .small-title,
+  #about .small-title {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    order: -1;
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-main-box {
+    grid-template-areas:
+      "preheading"
+      "heading"
+      "cta"
+      "left"
+      "right" !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  .contact-bottom-right {
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+
+  .email-contact {
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    white-space: nowrap !important;
+    text-align: left !important;
+  }
+
+  .sticky-content-block.service-item-sticky-content {
+    padding-top: calc(var(--sticky-main-title-header-height-mobile, 180px) + (var(--sticky-service-header-height-mobile, 80px) * 2)) !important;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .footer-bottom {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 1.25rem !important;
+    margin: 0 !important;
+    padding: 1.5rem 1rem 2rem !important;
+    position: static !important;
+    overflow: visible !important;
+  }
+
+  .footer-copyright,
+  .footer-copyright p {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    text-align: center !important;
+    font-size: 1rem !important;
+  }
+
+  .footer-local-time,
+  .footer-local-time p {
+    margin: 0 !important;
+    text-align: center !important;
+  }
+
+  .back-to-top-button {
+    margin: 0 !important;
+    width: 80px !important;
+    height: 80px !important;
   }
 }
