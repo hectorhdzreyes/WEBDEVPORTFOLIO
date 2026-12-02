@@ -44,6 +44,22 @@ loaderSpinner();
 // Future JavaScript code will go here 
 
 document.addEventListener("DOMContentLoaded", () => {
+  // --- PREPARE TEXT FOR TYPING ANIMATION (Services Section) ---
+  const projectItemsForTyping = document.querySelectorAll('.sticky-content-block.main-title-sticky-content .project-item');
+  projectItemsForTyping.forEach(item => {
+      const nameElement = item.querySelector('.project-name');
+      const directorElement = item.querySelector('.project-director');
+      if (nameElement) {
+          nameElement.dataset.originalText = nameElement.textContent.trim();
+          nameElement.textContent = '';
+      }
+      if (directorElement) {
+          directorElement.dataset.originalText = directorElement.textContent.trim();
+          directorElement.textContent = '';
+      }
+  });
+  // --- END PREPARATION ---
+
   const restartBtn = document.querySelector(".restart-btn");
   const additionalDots = document.querySelectorAll(".dot:nth-child(n+5)");
   const centerDot = document.querySelector(".center-dot");
@@ -194,6 +210,47 @@ document.addEventListener("DOMContentLoaded", () => {
       }
   } else {
       console.log('#works section not found, skipping horizontal scroll setup.'); // Changed from warn to log
+  }
+
+  async function typeText(element, text, speed = 50) {
+    if (!element || !text) return;
+
+    element.textContent = '';
+    element.classList.add('is-typing');
+
+    for (let i = 0; i < text.length; i++) {
+      element.textContent += text[i];
+      await new Promise(resolve => setTimeout(resolve, speed));
+    }
+
+    element.classList.remove('is-typing');
+  }
+
+  const mainTitleSection = document.querySelector('.sticky-content-block.main-title-sticky-content');
+  if (mainTitleSection && typeof ScrollTrigger !== 'undefined') {
+    ScrollTrigger.create({
+      trigger: mainTitleSection,
+      start: "top center",
+      once: true,
+      onEnter: async () => {
+        for (const item of projectItemsForTyping) {
+          const nameElement = item.querySelector('.project-name');
+          const directorElement = item.querySelector('.project-director');
+          const promises = [];
+
+          if (nameElement && nameElement.dataset.originalText) {
+            promises.push(typeText(nameElement, nameElement.dataset.originalText));
+          }
+
+          if (directorElement && directorElement.dataset.originalText) {
+            promises.push(typeText(directorElement, directorElement.dataset.originalText));
+          }
+
+          await Promise.all(promises);
+          await new Promise(resolve => setTimeout(resolve, 150));
+        }
+      }
+    });
   }
 
 }); // Close DOMContentLoaded event listener
